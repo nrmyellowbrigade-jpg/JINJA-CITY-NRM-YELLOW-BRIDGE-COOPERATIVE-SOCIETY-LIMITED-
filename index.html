@@ -1,1 +1,134 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jinja City NRM Yellow Bridge Cooperative Society Limited — unity, savings, opportunity and community development.">
+  <meta name="theme-color" content="#087443">
+  <title>Jinja City NRM Yellow Bridge Cooperative Society Limited</title>
+  <style>
+    :root{--green:#087443;--deep:#103b2b;--yellow:#f6c400;--gold:#e8ad00;--ink:#24342c;--muted:#65746b;--cream:#fff9e8;--pale:#f4f8f5;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.65;background:#fff}
+    a{color:inherit;text-decoration:none}.container{width:min(1120px,92%);margin:auto}
+    .topbar{background:var(--deep);color:#fff;padding:8px 0;font-size:.88rem}.topbar .container{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 18px #00000012}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;color:var(--deep);line-height:1.15;font-size:.94rem}.logo{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:var(--green);font-size:1.25rem;border:3px solid var(--green)}
+    .brand small{display:block;font-size:.66rem;color:var(--green);letter-spacing:.08em;margin-top:5px}
+    nav{display:flex;align-items:center;gap:19px;font-size:.9rem;font-weight:700}nav a:hover{color:var(--green)}.menu-btn{display:none;background:var(--green);color:#fff;border:0;border-radius:7px;padding:10px 13px;font-size:1rem}
+    .btn{display:inline-block;padding:12px 19px;border-radius:7px;font-weight:800;background:var(--yellow);color:#17251d;border:2px solid var(--yellow);transition:.2s}.btn:hover{transform:translateY(-2px);background:var(--gold)}
+    .btn-outline{background:transparent;color:#fff;border-color:#ffffffa8}.btn-green{background:var(--green);border-color:var(--green);color:#fff}
+    .hero{background:linear-gradient(110deg,#073e2feF,#0b4b32c9),url('https://images.unsplash.com/photo-1529153039898-49953e39b3ac?auto=format&fit=crop&w=1800&q=85') center/cover;color:#fff;padding:104px 0 96px}
+    .eyebrow,.kicker{font-weight:900;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem;color:var(--green)}.hero .eyebrow{color:var(--yellow)}
+    h1{font-size:clamp(2.35rem,5vw,4.3rem);line-height:1.08;max-width:820px;margin:14px 0 20px}.hero p{max-width:680px;font-size:1.12rem;color:#f1f5f2}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    section{padding:74px 0}.section-head{text-align:center;max-width:740px;margin:0 auto 36px}.section-head h2{font-size:clamp(1.8rem,3vw,2.65rem);line-height:1.16;color:var(--deep);margin:8px 0 12px}.section-head p{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}.about-grid h2{font-size:2.25rem;line-height:1.15;color:var(--deep)}
+    .panel{background:var(--cream);padding:30px;border-left:5px solid var(--yellow);border-radius:9px}.panel h3{margin-top:0;color:var(--deep)}
+    .checks{list-style:none;padding:0}.checks li{padding:6px 0 6px 27px;position:relative}.checks li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+    .values,.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}.value,.card{padding:24px;border:1px solid #e5ece6;border-radius:10px;background:#fff;box-shadow:0 8px 25px #102c1b08}.symbol{font-size:1.65rem}.value h3,.card h3{color:var(--deep);margin:7px 0}
+    .programs,.registration{background:var(--pale)}.card .number{font-size:1.7rem;font-weight:900;color:var(--gold)}
+    .highlight{background:var(--green);color:#fff;text-align:center}.highlight .kicker{color:var(--yellow)}.highlight h2{font-size:clamp(1.8rem,3vw,2.65rem);margin:8px 0}.highlight p{max-width:730px;margin:0 auto 22px;color:#e5eee8}
+    .fundraising{background:linear-gradient(120deg,#fff9e8,#fff);border:1px solid #f1e4b8;border-radius:12px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .fundraising h3{margin:0 0 6px;color:var(--deep)}.registration-wrap{max-width:850px;margin:auto;background:#fff;padding:28px;border:1px solid #e5ece6;border-radius:12px;box-shadow:0 8px 28px #102c1b0b}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.full{grid-column:1/-1}form{display:grid;gap:13px}label{font-size:.9rem;font-weight:700;color:var(--deep)}
+    input,select,textarea{width:100%;padding:13px;border:1px solid #d7dfd8;border-radius:6px;font:inherit;background:#fff}textarea{min-height:115px;resize:vertical}
+    .notice{font-size:.84rem;color:var(--muted);margin-top:16px}.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px}.contact-info{background:var(--cream);padding:28px;border-radius:10px}.contact-info h3{margin-top:0;color:var(--deep)}
+    .contact-item{padding:10px 0;border-bottom:1px solid #eee4c9}.contact-item strong{display:block;color:var(--green)}
+    .phone-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.phone-links a{font-weight:800;color:var(--green);text-decoration:underline}
+    footer{background:var(--deep);color:#dce6df;padding:27px 0;font-size:.9rem}footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .float-wa{position:fixed;right:18px;bottom:18px;background:#168a4b;color:#fff;padding:12px 16px;border-radius:30px;font-weight:800;box-shadow:0 5px 18px #0003;z-index:30}
+    @media(max-width:850px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:20px 4%;box-shadow:0 12px 18px #0001;flex-direction:column;align-items:flex-start}nav.open{display:flex}.menu-btn{display:block}.about-grid,.contact-grid{grid-template-columns:1fr}.cards,.values{grid-template-columns:1fr 1fr}.hero{padding:78px 0}}
+    @media(max-width:560px){.cards,.values,.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.registration-wrap{padding:19px}.brand{font-size:.78rem}.logo{width:42px;height:42px}.topbar .container{font-size:.77rem}.hero{padding:65px 0}.hero p{font-size:1rem}section{padding:56px 0}.fundraising{display:block}.fundraising .btn{margin-top:12px}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>Jinja City, Uganda</span><span>Unity • Cooperation • Empowerment</span></div></div>
+  <header><div class="container nav">
+    <a class="brand" href="#home"><span class="logo">YB</span><span>JINJA CITY NRM YELLOW BRIDGE<small>COOPERATIVE SOCIETY LIMITED</small></span></a>
+    <button class="menu-btn" aria-label="Toggle navigation" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+    <nav><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#register">Membership</a><a href="#fundraising">Fundraising</a><a href="#contact">Contact</a></nav>
+  </div></header>
+  <main>
+    <section class="hero" id="home"><div class="container">
+      <div class="eyebrow">Together we grow stronger</div>
+      <h1>Building a stronger community through cooperation.</h1>
+      <p>Welcome to Jinja City NRM Yellow Bridge Cooperative Society Limited. We bring people together to create opportunities, encourage responsible saving and support member-led community development.</p>
+      <div class="actions"><a class="btn" href="#register">Express Membership Interest</a><a class="btn btn-outline" href="#about">Learn About Us</a></div>
+    </div></section>
+    <section id="about"><div class="container">
+      <div class="about-grid"><div><div class="kicker">Who we are</div><h2>A cooperative built on unity and shared progress.</h2>
+        <p>Jinja City NRM Yellow Bridge Cooperative Society Limited is a member-focused cooperative committed to bringing people together around shared economic and community goals.</p>
+        <p>We believe that when members participate, save responsibly and support one another, they can build a more secure and prosperous future.</p>
+      </div><div class="panel"><h3>Our commitment</h3><p>To promote responsible cooperation, member participation and a trusted platform for collective progress.</p>
+        <ul class="checks"><li>Member-centred service and accountability</li><li>Financial awareness and a savings culture</li><li>Unity, inclusion and mutual support</li><li>Community-led development</li></ul>
+      </div></div>
+      <div class="values"><div class="value"><div class="symbol">🤝</div><h3>Unity</h3><p>Working together and supporting one another.</p></div><div class="value"><div class="symbol">🛡️</div><h3>Integrity</h3><p>Promoting honesty, transparency and accountability.</p></div><div class="value"><div class="symbol">🌱</div><h3>Growth</h3><p>Creating opportunities for lasting member progress.</p></div></div>
+    </div></section>
+    <section class="programs" id="services"><div class="container">
+      <div class="section-head"><div class="kicker">What we do</div><h2>Opportunities through cooperation</h2><p>Our programmes are guided by the priorities and approved activities of our members.</p></div>
+      <div class="cards"><article class="card"><div class="number">01</div><h3>Savings & Financial Literacy</h3><p>Encouraging a consistent savings culture and sharing practical financial knowledge among members.</p></article>
+      <article class="card"><div class="number">02</div><h3>Member Support</h3><p>Building a supportive cooperative community where members can participate, learn and work toward shared goals.</p></article>
+      <article class="card"><div class="number">03</div><h3>Community Development</h3><p>Supporting member-driven initiatives that contribute to stronger livelihoods and local development.</p></article></div>
+      <p class="notice">Please ensure these descriptions match the society's formally approved activities and services.</p>
+    </div></section>
+    <section class="highlight"><div class="container"><div class="kicker">Membership</div><h2>Your ideas. Your participation. Our shared future.</h2><p>Take the first step towards joining our cooperative. Send an expression of interest and our team can explain membership eligibility, required documents and approved contributions.</p><a class="btn" href="#register">Start Membership Enquiry</a></div></section>
+    <section class="registration" id="register"><div class="container">
+      <div class="section-head"><div class="kicker">Online enquiry</div><h2>Membership Interest Form</h2><p>Complete the details below. Your phone will open WhatsApp with a prepared message to the society.</p></div>
+      <div class="registration-wrap"><form id="membershipForm"><div class="form-grid">
+        <div><label for="memberName">Full name *</label><input id="memberName" name="memberName" required autocomplete="name" placeholder="Your full name"></div>
+        <div><label for="memberPhone">Your phone number *</label><input id="memberPhone" name="memberPhone" type="tel" required autocomplete="tel" placeholder="e.g. 07XXXXXXXX"></div>
+        <div><label for="memberArea">Area / Ward *</label><input id="memberArea" name="memberArea" required placeholder="Your area or ward"></div>
+        <div><label for="memberInterest">What would you like to know? *</label><select id="memberInterest" name="memberInterest" required><option value="">Choose one</option><option>Individual membership</option><option>Savings and financial services</option><option>Group or institution membership</option><option>General information</option></select></div>
+        <div class="full"><label for="memberMessage">Additional message (optional)</label><textarea id="memberMessage" name="memberMessage" placeholder="Tell us anything else you would like the society to know"></textarea></div>
+        <div class="full"><label><input type="checkbox" id="memberConsent" required style="width:auto;margin-right:8px">I agree that the society may contact me about this enquiry. *</label></div>
+        <div class="full"><button class="btn btn-green" type="submit">Continue to WhatsApp</button></div>
+      </div></form>
+      <p class="notice"><strong>Privacy:</strong> This enquiry sends only the details entered above to the society through WhatsApp when you choose to send the message. Do not enter your NIN, bank details, passwords or upload identity documents here. Official membership verification should be handled securely by authorised society officers.</p>
+    </div></div></section>
+    <section id="fundraising"><div class="container">
+      <div class="section-head"><div class="kicker">Community support</div><h2>Support our cooperative development</h2><p>Members, partners and well-wishers can contact the society to learn about approved projects and ways to contribute.</p></div>
+      <div class="fundraising"><div><h3>Help us strengthen our cooperative</h3><p>For information about fundraising activities, office establishment and approved contributions, please speak directly with the society.</p></div><a class="btn" href="https://wa.me/256754686876?text=Hello%2C%20I%20would%20like%20information%20about%20supporting%20the%20cooperative." target="_blank" rel="noopener">Ask about contributing</a></div>
+    </div></section>
+    <section id="contact"><div class="container">
+      <div class="section-head"><div class="kicker">Get in touch</div><h2>Contact the Society</h2><p>We welcome enquiries from prospective members, existing members and community partners.</p></div>
+      <div class="contact-grid"><div class="contact-info"><h3>Society details</h3>
+        <div class="contact-item"><strong>Organisation</strong>Jinja City NRM Yellow Bridge Cooperative Society Limited</div>
+        <div class="contact-item"><strong>Location</strong>Jinja City, Uganda</div>
+        <div class="contact-item"><strong>Telephone</strong><a href="tel:+256754686876">0754686876</a> · <a href="tel:+256764287476">0764287476</a></div>
+        <div class="contact-item"><strong>Office address</strong>Please contact the society for the current office or meeting location.</div>
+        <div class="phone-links"><a href="https://wa.me/256754686876" target="_blank" rel="noopener">WhatsApp 0754686876</a><a href="https://wa.me/256764287476" target="_blank" rel="noopener">WhatsApp 0764287476</a></div>
+      </div>
+      <div><form id="contactForm"><div><label for="contactName">Your name</label><input id="contactName" required placeholder="Enter your name"></div>
+        <div><label for="contactPhone">Your phone number</label><input id="contactPhone" type="tel" placeholder="Enter your phone number"></div>
+        <div><label for="contactMessage">How can we help?</label><textarea id="contactMessage" required placeholder="Write your message"></textarea></div>
+        <button class="btn btn-green" type="submit">Send Enquiry on WhatsApp</button>
+      </form><p class="notice">WhatsApp will open with your message prepared. Review it and press Send to deliver it.</p></div></div>
+    </div></section>
+  </main>
+  <footer><div class="container"><span>© <span id="year"></span> Jinja City NRM Yellow Bridge Cooperative Society Limited.</span><span>Unity • Integrity • Progress</span></div></footer>
+  <a class="float-wa" href="https://wa.me/256754686876" target="_blank" rel="noopener" aria-label="Chat with the society on WhatsApp">WhatsApp us</a>
+  <script>
+    const societyWhatsApp = '256754686876';
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('membershipForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const d = new FormData(this);
+      const msg = [
+        'MEMBERSHIP INTEREST ENQUIRY',
+        'Name: ' + d.get('memberName'),
+        'Phone: ' + d.get('memberPhone'),
+        'Area / Ward: ' + d.get('memberArea'),
+        'Interest: ' + d.get('memberInterest'),
+        'Additional message: ' + (d.get('memberMessage') || 'None')
+      ].join('\n');
+      window.open('https://wa.me/' + societyWhatsApp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const msg = 'WEBSITE ENQUIRY\nName: ' + document.getElementById('contactName').value +
+        '\nPhone: ' + document.getElementById('contactPhone').value +
+        '\nMessage: ' + document.getElementById('contactMessage').value;
+      window.open('https://wa.me/' + societyWhatsApp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
