@@ -26,7 +26,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:.85rem}
 <div class="head"><div><h1>Members Portal</h1><p>Secure access to your SACCO account and announcements.</p></div><a class="btn secondary" href="index.html">← Main website</a></div>
 <section id="authCard" class="card auth">
 <h2 id="authTitle">Sign in to your account</h2><p>Members and authorised administrators can sign in here.</p>
-<div class="tabs"><button id="showLogin">Sign in</button><button id="showSignup" class="secondary">Create member account</button></div>
+<div class="tabs"><button id="showLogin" type="button" onclick="document.getElementById('loginFields').classList.remove('hidden');document.getElementById('signupFields').classList.add('hidden');document.getElementById('recoveryFields').classList.add('hidden');document.getElementById('authTitle').textContent='Sign in to your account';document.getElementById('authStatus').style.display='none'">Sign in</button><button id="showSignup" type="button" class="secondary" onclick="document.getElementById('signupFields').classList.remove('hidden');document.getElementById('loginFields').classList.add('hidden');document.getElementById('recoveryFields').classList.add('hidden');document.getElementById('authTitle').textContent='Create member account';document.getElementById('authStatus').style.display='none'">Create member account</button></div>
 <div id="loginFields"><label>Email address</label><input id="loginEmail" type="email" autocomplete="email"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password"><button id="loginBtn" class="yellow" style="width:100%;margin-top:15px">Sign in</button><p class="small"><a href="#" id="forgotPassword">Forgot your password?</a></p></div>
 <div id="signupFields" class="hidden"><label>Full name</label><input id="signupName" autocomplete="name"><label>Email address</label><input id="signupEmail" type="email" autocomplete="email"><label>Create password (at least 8 characters)</label><input id="signupPassword" type="password" minlength="8" autocomplete="new-password"><button id="signupBtn" class="yellow" style="width:100%;margin-top:15px">Create member account</button><p class="small">New registrations receive member access, not administrator access. Check your email if confirmation is required.</p></div>
 <div id="recoveryFields" class="hidden"><label>New password</label><input id="newPassword" type="password" minlength="8"><button id="savePasswordBtn" style="margin-top:12px">Save new password</button></div>
@@ -51,10 +51,10 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:.85rem}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
-const URL='https://sktnuikhwaxohqnyjcuq.supabase.co';
+const SUPABASE_URL='https://sktnuikhwaxohqnyjcuq.supabase.co';
 const KEY='sb_publishable_gSyL-dbXwmumRLP1HzQ25Q_W3-ObaJn';
 const $=id=>document.getElementById(id);
-const db=window.supabase ? window.supabase.createClient(URL,KEY) : null;
+let db=null;try{if(window.supabase&&typeof window.supabase.createClient==='function'){db=window.supabase.createClient(SUPABASE_URL,KEY)}}catch(initError){console.error('Supabase initialisation failed',initError)}
 const cash=n=>new Intl.NumberFormat('en-UG',{style:'currency',currency:'UGX',maximumFractionDigits:0}).format(Number(n)||0);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let user=null,role='member';
