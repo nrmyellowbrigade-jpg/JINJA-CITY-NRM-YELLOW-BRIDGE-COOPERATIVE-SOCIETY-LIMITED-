@@ -87,4 +87,38 @@ $('loanForm').onsubmit=async e=>{e.preventDefault();const principal=Number($('lo
 $('announcementForm').onsubmit=async e=>{e.preventDefault();const {error}=await db.from('announcements').insert({title:$('announcementTitle').value.trim(),body:$('announcementBody').value.trim(),published:true,created_by:user.id});if(error)msg('dashStatus',error.message,true);else{msg('dashStatus','Announcement published.');$('announcementForm').reset();await load((await db.auth.getSession()).data.session)}};
 db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){mode('recovery');$('authCard').classList.remove('hidden');$('dashboard').classList.add('hidden')}else if(session)load(session);else{user=null;$('dashboard').classList.add('hidden');$('authCard').classList.remove('hidden');mode('login')}});
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await load(session)})();
+$('loginBtn').addEventListener('click', async (e) => {
+  e.preventDefault();
+
+  const email = $('loginEmail').value.trim();
+  const password = $('loginPassword').value;
+
+  if (!email || !password) {
+    msg('authStatus', 'Please enter your email and password.', true);
+    return;
+  }
+
+  const btn = $('loginBtn');
+  btn.disabled = true;
+  btn.textContent = 'Signing in...';
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) {
+      msg('authStatus', error.message, true);
+    } else {
+      await load(data.session);
+    }
+  } catch (error) {
+    msg('authStatus', error.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Sign in';
+  }
+});
+
 </script></body></html>
