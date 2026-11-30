@@ -47,12 +47,20 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:.85rem}
 </section><div id="dashStatus" class="status" role="status"></div>
 </section></main>
 <footer>© <span id="year"></span> Jinja City NRM Yellow Bridge Cooperative Society Limited</footer>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
 const URL='https://sktnuikhwaxohqnyjcuq.supabase.co';
 const KEY='sb_publishable_gSyL-dbXwmumRLP1HzQ25Q_W3-ObaJn';
-const db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);
+if(!window.supabase){
+  $('authStatus').textContent='The secure sign-up service could not load. Please check your internet connection, refresh this page and try again.';
+  $('authStatus').classList.add('error');
+  $('authStatus').style.display='block';
+  throw new Error('Supabase JavaScript library did not load from either CDN.');
+}
+const db=window.supabase.createClient(URL,KEY);
 const cash=n=>new Intl.NumberFormat('en-UG',{style:'currency',currency:'UGX',maximumFractionDigits:0}).format(Number(n)||0);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let user=null,role='member';
@@ -60,7 +68,18 @@ function msg(id,t,error=false){$(id).textContent=t;$(id).classList.toggle('error
 function mode(m){$('loginFields').classList.toggle('hidden',m!=='login');$('signupFields').classList.toggle('hidden',m!=='signup');$('recoveryFields').classList.toggle('hidden',m!=='recovery');$('authTitle').textContent=m==='signup'?'Create member account':m==='recovery'?'Set a new password':'Sign in to your account';$('authStatus').style.display='none'}
 $('showLogin').onclick=()=>mode('login');$('showSignup').onclick=()=>mode('signup');$('year').textContent=new Date().getFullYear();
 $('loginBtn').onclick=async()=>{const email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!email||!password){msg('authStatus','Enter your email and password.',true);return}const {error}=await db.auth.signInWithPassword({email,password});if(error)msg('authStatus',error.message,true)};
-$('signupBtn').onclick=async()=>{const full_name=$('signupName').value.trim(),email=$('signupEmail').value.trim(),password=$('signupPassword').value;if(!full_name||!email||password.length<8){msg('authStatus','Enter your full name, valid email and password of at least 8 characters.',true);return}const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name},emailRedirectTo:location.origin+location.pathname}});if(error)msg('authStatus',error.message,true);else if(data.session)await load(data.session);else msg('authStatus','Registration received. Check your email to confirm, then sign in.')};
+$('signupBtn').onclick=async()=>{
+ try{
+  const full_name=$('signupName').value.trim(),email=$('signupEmail').value.trim(),password=$('signupPassword').value;
+  if(!full_name||!email||password.length<8){msg('authStatus','Enter your full name, valid email and password of at least 8 characters.',true);return}
+  $('signupBtn').disabled=true;$('signupBtn').textContent='Creating account…';
+  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name},emailRedirectTo:location.origin+location.pathname}});
+  if(error)msg('authStatus',error.message,true);
+  else if(data.session)await load(data.session);
+  else msg('authStatus','Registration received. Check your email to confirm, then sign in.');
+ }catch(e){msg('authStatus','Registration could not connect: '+(e?.message||'Please check your internet connection and try again.'),true)}
+ finally{$('signupBtn').disabled=false;$('signupBtn').textContent='Create member account'}
+};
 $('forgotPassword').onclick=async e=>{e.preventDefault();const email=$('loginEmail').value.trim();if(!email){msg('authStatus','Enter your email address first.',true);return}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)msg('authStatus',error.message,true);else msg('authStatus','Password reset instructions sent if this email has an account.')};
 $('savePasswordBtn').onclick=async()=>{const password=$('newPassword').value;if(password.length<8){msg('authStatus','Use at least 8 characters.',true);return}const {error}=await db.auth.updateUser({password});if(error)msg('authStatus',error.message,true);else{msg('authStatus','Password updated. Sign in with your new password.');mode('login')}};
 $('logoutBtn').onclick=()=>db.auth.signOut();
@@ -87,38 +106,4 @@ $('loanForm').onsubmit=async e=>{e.preventDefault();const principal=Number($('lo
 $('announcementForm').onsubmit=async e=>{e.preventDefault();const {error}=await db.from('announcements').insert({title:$('announcementTitle').value.trim(),body:$('announcementBody').value.trim(),published:true,created_by:user.id});if(error)msg('dashStatus',error.message,true);else{msg('dashStatus','Announcement published.');$('announcementForm').reset();await load((await db.auth.getSession()).data.session)}};
 db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){mode('recovery');$('authCard').classList.remove('hidden');$('dashboard').classList.add('hidden')}else if(session)load(session);else{user=null;$('dashboard').classList.add('hidden');$('authCard').classList.remove('hidden');mode('login')}});
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await load(session)})();
-$('loginBtn').addEventListener('click', async (e) => {
-  e.preventDefault();
-
-  const email = $('loginEmail').value.trim();
-  const password = $('loginPassword').value;
-
-  if (!email || !password) {
-    msg('authStatus', 'Please enter your email and password.', true);
-    return;
-  }
-
-  const btn = $('loginBtn');
-  btn.disabled = true;
-  btn.textContent = 'Signing in...';
-
-  try {
-    const { data, error } = await db.auth.signInWithPassword({
-      email: email,
-      password: password
-    });
-
-    if (error) {
-      msg('authStatus', error.message, true);
-    } else {
-      await load(data.session);
-    }
-  } catch (error) {
-    msg('authStatus', error.message, true);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Sign in';
-  }
-});
-
 </script></body></html>
