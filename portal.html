@@ -29,7 +29,31 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:.85rem}
 <header><div class="brand"><img class="logo" src="logo.png" alt="Jinja City NRM Yellow Bridge Cooperative Society logo"><span>JINJA CITY NRM YELLOW BRIDGE<br><small>COOPERATIVE SOCIETY LIMITED · MEMBERS PORTAL</small></span></div></header>
 <main>
 <div class="head"><div><h1>Members Portal</h1><p>Secure access to your SACCO account and announcements.</p></div><a class="btn secondary" href="index.html">← Main website</a></div>
-<section id="authCard" class="card auth">
+<section class="card" id="yellowBridgeStructures">
+<h2>YELLOW BRIDGE STRUCTURES</h2>
+<p>Select a parish. Members must sign in to view member details.</p>
+<div class="grid">
+<button class="secondary" type="button" onclick="document.getElementById('authStatus').textContent='Please sign in to view parish members.';document.getElementById('authCard').scrollIntoView({behavior:'smooth'})">NAMULESA PARISH</button>
+<button class="secondary" type="button" onclick="document.getElementById('authStatus').textContent='Please sign in to view parish members.';document.getElementById('authCard').scrollIntoView({behavior:'smooth'})">NAKANYONYI PARISH</button>
+<button class="secondary" type="button" onclick="document.getElementById('authStatus').textContent='Please sign in to view parish members.';document.getElementById('authCard').scrollIntoView({behavior:'smooth'})">WANYAMA PARISH</button>
+<button class="secondary" type="button" onclick="document.getElementById('authStatus').textContent='Please sign in to view parish members.';document.getElementById('authCard').scrollIntoView({behavior:'smooth'})">MAFUBIRA PARISH</button>
+<button class="secondary" type="button" onclick="document.getElementById('authStatus').textContent='Please sign in to view parish members.';document.getElementById('authCard').scrollIntoView({behavior:'smooth'})">WANYANGE PARISH</button>
+<button class="secondary" type="button" onclick="document.getElementById('authStatus').textContent='Please sign in to view parish members.';document.getElementById('authCard').scrollIntoView({behavior:'smooth'})">KATENDE PARISH</button>
+<button class="secondary" type="button" onclick="document.getElementById('authStatus').textContent='Please sign in to view parish members.';document.getElementById('authCard').scrollIntoView({behavior:'smooth'})">BUDHUMBULI WEST</button>
+<button class="secondary" type="button" onclick="document.getElementById('authStatus').textContent='Please sign in to view parish members.';document.getElementById('authCard').scrollIntoView({behavior:'smooth'})">BUDHUMBULI EAST</button>
+</div><div id="parishPopup" class="hidden card">
+<h2 id="popupParishName">Parish Members</h2>
+<button type="button" class="secondary" onclick="document.getElementById('parishPopup').classList.add('hidden')">Close</button>
+<p id="parishPopupMessage">Please sign in to view parish members.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>S/No</th><th>NAME</th><th>NIN</th><th>CONTACT</th><th>POSITION/ROLE</th><th>CATEGORY</th><th>SEX</th><th>PROFILE PICTURE</th></tr></thead>
+<tbody id="parishMemberRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+ <section id="authCard" class="card auth">
 <h2 id="authTitle">Sign in to your account</h2><p>Members and authorised administrators can sign in here.</p>
 <div class="tabs"><button id="showLogin" type="button">Sign in</button><button id="showSignup" type="button" class="secondary">Create member account</button></div>
 <div id="loginFields"><label>Email address</label><input id="loginEmail" type="email" autocomplete="email"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password"><button id="loginBtn" class="yellow" style="width:100%;margin-top:15px">Sign in</button><p class="small"><a href="#" id="forgotPassword">Forgot your password?</a></p></div>
@@ -127,5 +151,83 @@ $('repaymentForm').onsubmit=async e=>{e.preventDefault();const loanId=$('repayme
 $('announcementForm').onsubmit=async e=>{e.preventDefault();const {error}=await db.from('announcements').insert({title:$('announcementTitle').value.trim(),body:$('announcementBody').value.trim(),published:true,created_by:user.id});if(error)msg('dashStatus',error.message,true);else{msg('dashStatus','Announcement published.');$('announcementForm').reset();await loadDashboardData()}};
 db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){mode('recovery');$('authCard').classList.remove('hidden');$('dashboard').classList.add('hidden')}else if(session){load(session)}else{user=null;$('dashboard').classList.add('hidden');$('authCard').classList.remove('hidden');mode('login')}});
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await load(session)})();
+const parishSection = document.getElementById('yellowBridgeStructures');
+
+parishSection.querySelectorAll('button').forEach(button => {
+  button.onclick = () => openParishMembers(button.textContent.trim());
+});
+
+async function openParishMembers(parish) {
+  const popup = $('parishPopup');
+  $('popupParishName').textContent = parish;
+  $('parishMemberRows').innerHTML = '';
+
+  if (!user) {
+    $('parishPopupMessage').textContent = 'Please sign in first. Then select this parish again to view its members.';
+    popup.classList.remove('hidden');
+    $('authCard').scrollIntoView({behavior:'smooth'});
+    return;
+  }
+
+  popup.classList.remove('hidden');
+  $('parishPopupMessage').textContent = 'Loading parish members...';
+
+  if (!['chairperson','secretary'].includes(role)) {
+    const {data: ownProfile, error: profileError} = await db
+      .from('profiles')
+      .select('parish')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    if (profileError || ownProfile?.parish !== parish) {
+      $('parishPopupMessage').textContent = 'You can only view members of your own parish.';
+      return;
+    }
+  }
+
+  const {data: members, error} = await db
+    .from('profiles')
+    .select('full_name,nin,phone,position,category,sex,profile_picture_path')
+    .eq('parish', parish)
+    .order('full_name');
+
+  if (error) {
+    $('parishPopupMessage').textContent = 'Could not load members: ' + error.message;
+    return;
+  }
+
+  if (!members || members.length === 0) {
+    $('parishPopupMessage').textContent = 'No member records found for this parish yet.';
+    return;
+  }
+
+  $('parishPopupMessage').textContent = members.length + ' member(s) found.';
+
+  for (let i = 0; i < members.length; i++) {
+    const m = members[i];
+    let picture = '—';
+
+    if (m.profile_picture_path) {
+      const {data: signed} = await db.storage
+        .from('member-profile-pictures')
+        .createSignedUrl(m.profile_picture_path, 3600);
+
+      if (signed?.signedUrl) {
+        picture = '<img src="' + esc(signed.signedUrl) + '" alt="Profile picture" style="width:55px;height:55px;object-fit:cover;border-radius:50%">';
+      }
+    }
+
+    $('parishMemberRows').insertAdjacentHTML('beforeend',
+      '<tr><td>' + (i + 1) + '</td>' +
+      '<td>' + esc(m.full_name || '—') + '</td>' +
+      '<td>' + esc(m.nin || '—') + '</td>' +
+      '<td>' + esc(m.phone || '—') + '</td>' +
+      '<td>' + esc(m.position || '—') + '</td>' +
+      '<td>' + esc(m.category || '—') + '</td>' +
+      '<td>' + esc(m.sex || '—') + '</td>' +
+      '<td>' + picture + '</td></tr>'
+    );
+  }
+}
 </script>
 </body></html>
