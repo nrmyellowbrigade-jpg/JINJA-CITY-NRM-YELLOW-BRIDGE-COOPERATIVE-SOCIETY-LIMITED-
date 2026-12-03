@@ -74,7 +74,23 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:.85rem}
 <div class="card"><h2>SACCO announcements</h2><div id="announcements"><p class="small">No announcements yet.</p></div></div>
 <section id="adminArea" class="hidden">
 <h1>Administrator dashboard</h1><p>Manage member records, savings, loan reviews, repayments and announcements.</p>
-<div class="card"><h2>Member profiles</h2><div class="scroll"><table><thead><tr><th>Name</th><th>Member number</th><th>Phone</th><th>Registered</th></tr></thead><tbody id="memberRows"></tbody></table></div></div>
+<div class="card">
+<h2>Manage Parishes</h2>
+<form id="parishForm">
+<label>Parish name</label>
+<input id="parishName" type="text" placeholder="Enter parish name" required>
+<input id="parishId" type="hidden">
+<button type="submit">Save Parish</button>
+<button type="button" class="secondary" id="cancelParishEdit">Cancel</button>
+</form>
+<div class="scroll">
+<table>
+<thead><tr><th>Parish Name</th><th>Action</th></tr></thead>
+<tbody id="adminParishRows"></tbody>
+</table>
+</div>
+<p id="parishAdminStatus" class="small"></p>
+</div><div class="card"><h2>Member profiles</h2><div class="scroll"><table><thead><tr><th>Name</th><th>Member number</th><th>Phone</th><th>Registered</th></tr></thead><tbody id="memberRows"></tbody></table></div></div>
 <div class="card"><h2>Pending loan applications</h2><div class="scroll"><table><thead><tr><th>Member</th><th>Amount</th><th>Months</th><th>Interest</th><th>Action</th></tr></thead><tbody id="pendingApplicationRows"></tbody></table></div><p id="noPendingApplications" class="small">There are no pending applications.</p><p class="small">Approval calculates flat interest at 5% per month on the original principal and creates the approved loan account.</p></div>
 <div class="card"><h2>Record a savings transaction</h2><form id="savingsForm"><label>Member</label><select id="savingsMember" required></select><div class="row"><div><label>Type</label><select id="savingsType"><option value="deposit">Deposit</option><option value="withdrawal">Withdrawal</option></select></div><div><label>Amount (UGX)</label><input id="savingsAmount" type="number" min="1" step="1" required></div></div><label>Payment method</label><select id="paymentMethod" required><option value="">Choose method</option><option>MTN Mobile Money</option><option>Airtel Money</option><option>Bank Deposit</option><option>Cash</option></select><label>Reference number (if available)</label><input id="referenceNumber" maxlength="100"><label>Description</label><input id="savingsDescription" maxlength="160"><button style="margin-top:14px">Save savings entry</button></form></div>
 <div class="card"><h2>Record a loan repayment</h2><form id="repaymentForm"><label>Approved / active loan</label><select id="repaymentLoan" required></select><label>Repayment amount (UGX)</label><input id="repaymentAmount" type="number" min="1" step="1" required><button style="margin-top:14px">Record repayment</button></form><p class="small">The system checks the remaining balance and prevents a payment greater than the amount outstanding.</p></div>
@@ -131,7 +147,90 @@ async function loadDashboardData(){
  $('announcements').innerHTML=(a.data||[]).map(x=>`<article><strong>${esc(x.title)}</strong><p>${esc(x.body).replace(/\n/g,'<br>')}</p><small>${esc(new Date(x.created_at).toLocaleString())}</small></article>`).join('')||'<p class="small">No announcements yet.</p>';
  if(['chairperson','secretary'].includes(role))await adminData();
 }
+ async function loadParishes(){
+  const {data,error}=await db.from('parishes')
+    .select('id,name').order('name');
+
+  if(error){
+    $('parishAdminStatus').textContent=error.message;
+    return;
+  }
+
+  $('adminParishRows').innerHTML=(data||[]).map(p=>`
+    <tr>
+      <td>${esc(p.name)}</td>
+      <td>
+        <button type="button" onclick="editParish(${p.id},'${esc(p.name)}')">Edit</button>
+        <button type="button" class="danger" onclick="deleteParish(${p.id},'${esc(p.name)}')">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+window.editParish=(id,name)=>{
+  $('parishId').value=id;
+  $('parishName').value=name;
+  $('parishAdminStatus').textContent='Editing '+name;
+};
+
+$('cancelParishEdit').onclick=()=>{
+  $('parishForm').reset();
+  $('parishId').value='';
+  $('parishAdminStatus').textContent='';
+};
+
+$('parishForm').onsubmit=async e=>{
+  e.preventDefault();
+
+  const id=$('parishId').value;
+  const name=$('parishName').value.trim();
+
+  if(!name)return;
+
+  const result=id
+    ? await db.from('parishes').update({name}).eq('id',id)
+    : await db.from('parishes').insert({name});
+
+  if(result.error){
+    $('parishAdminStatus').textContent=result.error.message;
+    return;
+  }
+
+  $('parishForm').reset();
+  $('parishId').value='';
+  $('parishAdminStatus').textContent='Parish saved successfully.';
+  await loadParishes();
+};
+
+window.deleteParish=async(id,name)=>{
+  if(!confirm('Delete '+name+'?'))return;
+
+  const {count,error:checkError}=await db.from('profiles')
+    .select('id',{count:'exact',head:true}).eq('parish',name);
+
+  if(checkError){
+    $('parishAdminStatus').textContent=checkError.message;
+    return;
+  }
+
+  if(count>0){
+    $('parishAdminStatus').textContent=
+      'This parish has members. Reassign them before deleting it.';
+    return;
+  }
+
+  const {error}=await db.from('parishes').delete().eq('id',id);
+
+  if(error){
+    $('parishAdminStatus').textContent=error.message;
+    return;
+  }
+
+  $('parishAdminStatus').textContent='Parish deleted.';
+  await loadParishes();
+};
 async function adminData(){
+ await loadParishes();
  const {data,error}=await db.from('profiles').select('id,full_name,member_number,phone,created_at').order('created_at',{ascending:false});if(error){msg('dashStatus',error.message,true);return}profiles=data||[];
  $('memberRows').innerHTML=profiles.map(m=>`<tr><td>${esc(m.full_name||'—')}</td><td>${esc(m.member_number||'—')}</td><td>${esc(m.phone||'—')}</td><td>${esc(m.created_at?new Date(m.created_at).toLocaleDateString():'—')}</td></tr>`).join('');
  const opts='<option value="">Choose member</option>'+profiles.map(m=>`<option value="${esc(m.id)}">${esc(m.full_name||m.id)}</option>`).join('');$('savingsMember').innerHTML=opts;
