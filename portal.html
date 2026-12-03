@@ -89,7 +89,45 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:.85rem}
 <tbody id="adminParishRows"></tbody>
 </table>
 </div>
-<p id="parishAdminStatus" class="small"></p>
+<p id="parishAdminStatus" class="small"></p><div class="card">
+<h2>Edit Member Record / Assign Parish</h2>
+
+<form id="memberEditForm">
+<input type="hidden" id="editMemberId">
+
+<label>Full Names</label>
+<input id="editMemberName" required>
+
+<label>NIN</label>
+<input id="editMemberNin">
+
+<label>Contact Number</label>
+<input id="editMemberPhone">
+
+<label>Position / Role</label>
+<input id="editMemberPosition">
+
+<label>Category</label>
+<input id="editMemberCategory">
+
+<label>Sex</label>
+<select id="editMemberSex">
+<option value="">Select sex</option>
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+</select>
+
+<label>Parish / Group</label>
+<select id="editMemberParish" required>
+<option value="">Choose parish</option>
+</select>
+
+<button type="submit">Save Member Changes</button>
+<button type="button" class="secondary" id="cancelMemberEdit">Cancel</button>
+</form>
+
+<p id="memberEditStatus" class="small"></p>
+</div>
 </div><div class="card"><h2>Member profiles</h2><div class="scroll"><table><thead><tr><th>Name</th><th>Member number</th><th>Phone</th><th>Registered</th></tr></thead><tbody id="memberRows"></tbody></table></div></div>
 <div class="card"><h2>Pending loan applications</h2><div class="scroll"><table><thead><tr><th>Member</th><th>Amount</th><th>Months</th><th>Interest</th><th>Action</th></tr></thead><tbody id="pendingApplicationRows"></tbody></table></div><p id="noPendingApplications" class="small">There are no pending applications.</p><p class="small">Approval calculates flat interest at 5% per month on the original principal and creates the approved loan account.</p></div>
 <div class="card"><h2>Record a savings transaction</h2><form id="savingsForm"><label>Member</label><select id="savingsMember" required></select><div class="row"><div><label>Type</label><select id="savingsType"><option value="deposit">Deposit</option><option value="withdrawal">Withdrawal</option></select></div><div><label>Amount (UGX)</label><input id="savingsAmount" type="number" min="1" step="1" required></div></div><label>Payment method</label><select id="paymentMethod" required><option value="">Choose method</option><option>MTN Mobile Money</option><option>Airtel Money</option><option>Bank Deposit</option><option>Cash</option></select><label>Reference number (if available)</label><input id="referenceNumber" maxlength="100"><label>Description</label><input id="savingsDescription" maxlength="160"><button style="margin-top:14px">Save savings entry</button></form></div>
