@@ -63,7 +63,59 @@
     footer{background:var(--deep);color:#dce6df;padding:27px 0;font-size:.9rem}footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
     .float-wa{position:fixed;right:18px;bottom:18px;background:#168a4b;color:#fff;padding:12px 16px;border-radius:30px;font-weight:800;box-shadow:0 5px 18px #0003;z-index:30}
     @media(max-width:850px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:20px 4%;box-shadow:0 12px 18px #0001;flex-direction:column;align-items:flex-start}nav.open{display:flex}.menu-btn{display:block}.about-grid,.contact-grid{grid-template-columns:1fr}.cards,.values{grid-template-columns:1fr 1fr}.hero{padding:78px 0}}
-    @media(max-width:560px){.cards,.values,.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.registration-wrap{padding:19px}.brand{font-size:.78rem}.logo{width:42px;height:42px}.topbar .container{font-size:.77rem}.hero{padding:65px 0}.hero p{font-size:1rem}section{padding:56px 0}.fundraising{display:block}.fundraising .btn{margin-top:12px}}
+    @media(max-width:560px){.cards,.values,.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.registration-wrap{padding:19px}.brand{font-size:.78rem}.logo{width:42px;height:42px}.topbar .container{font-size:.77rem}.hero{padding:65px 0}.hero p{font-size:1rem}section{padding:56px 0}.fundraising{display:block}.fundraising .btn{margin-top:12px}}.service-slideshow{
+ position:relative;
+ min-height:390px;
+ overflow:hidden;
+ border-radius:18px;
+ background:#073e2f;
+ box-shadow:0 10px 30px rgba(0,0,0,.18);
+}
+.service-slide{
+ position:absolute;
+ inset:0;
+ display:flex;
+ align-items:flex-end;
+ padding:35px;
+ background-size:cover;
+ background-position:center;
+ opacity:0;
+ visibility:hidden;
+ transition:opacity 1s ease,visibility 1s ease;
+}
+.service-slide.active{
+ opacity:1;
+ visibility:visible;
+}
+.service-slide::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,rgba(0,30,20,.92),rgba(0,30,20,.35));
+}
+.service-story{
+ position:relative;
+ z-index:1;
+ max-width:650px;
+ color:white;
+}
+.service-story span{
+ color:#ffd34e;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+.service-story h3{
+ font-size:clamp(1.6rem,4vw,2.5rem);
+ margin:14px 0;
+}
+.service-story p{
+ font-size:1.05rem;
+ line-height:1.7;
+}
+@media(max-width:600px){
+ .service-slideshow{min-height:430px}
+ .service-slide{padding:22px}
+      }
   </style>
 </head>
 <body>
@@ -94,13 +146,61 @@
       </div></div>
       <div class="values"><div class="value"><div class="symbol">🤝</div><h3>Unity</h3><p>Working together and supporting one another.</p></div><div class="value"><div class="symbol">🛡️</div><h3>Integrity</h3><p>Promoting honesty, transparency and accountability.</p></div><div class="value"><div class="symbol">🌱</div><h3>Growth</h3><p>Creating opportunities for lasting member progress.</p></div></div>
     </div></section>
-    <section class="programs" id="services"><div class="container">
-      <div class="section-head"><div class="kicker">What we do</div><h2>Opportunities through cooperation</h2><p>Our programmes are guided by the priorities and approved activities of our members.</p></div>
-      <div class="cards"><article class="card"><div class="number">01</div><h3>Savings & Financial Literacy</h3><p>Encouraging a consistent savings culture and sharing practical financial knowledge among members.</p></article>
-      <article class="card"><div class="number">02</div><h3>Member Support</h3><p>Building a supportive cooperative community where members can participate, learn and work toward shared goals.</p></article>
-      <article class="card"><div class="number">03</div><h3>Community Development</h3><p>Supporting member-driven initiatives that contribute to stronger livelihoods and local development.</p></article></div>
-      <p class="notice">Please ensure these descriptions match the society's formally approved activities and services.</p>
-    </div></section>
+    <section class="programs" id="services">
+<div class="container">
+<div class="section-head">
+<div class="kicker">What we do</div>
+<h2>Our Services</h2>
+<p>Discover how cooperation creates opportunities and transforms lives.</p>
+</div>
+
+<div class="service-slideshow">
+
+<div class="service-slide active" style="background-image:url('Yellow Brigade 1.jpg')">
+<div class="service-story">
+<span>01 / SAVING CULTURE</span>
+<h3>Every Great Journey Begins with Saving</h3>
+<p>A small amount saved today can become a great opportunity tomorrow. We encourage our members to develop a strong savings culture and build a more secure financial future.</p>
+</div></div>
+
+<div class="service-slide" style="background-image:url('Yellow Brigade 2.jpg')">
+<div class="service-story">
+<span>02 / FINANCIAL SUPPORT</span>
+<h3>Turning Dreams into Opportunities</h3>
+<p>We aim to support members through responsible financial initiatives and access to approved savings and loan services, helping them work towards their personal and business goals.</p>
+</div></div>
+
+<div class="service-slide" style="background-image:url('Yellow Brigade 3.jpg')">
+<div class="service-story">
+<span>03 / FUNDRAISING</span>
+<h3>When We Contribute Together, We Achieve More</h3>
+<p>Through collective contributions and fundraising, members and well-wishers can support cooperative projects and build a stronger institution for future generations.</p>
+</div></div>
+
+<div class="service-slide" style="background-image:url('Yellow Brigade 4.jpg')">
+<div class="service-story">
+<span>04 / BUSINESS EMPOWERMENT</span>
+<h3>Growing Businesses, Improving Livelihoods</h3>
+<p>We encourage entrepreneurship, business development and responsible investment to help members create opportunities and improve their livelihoods.</p>
+</div></div>
+
+<div class="service-slide" style="background-image:url('Yellow Brigade 1.jpg')">
+<div class="service-story">
+<span>05 / UNITY AND MOBILISATION</span>
+<h3>Stronger Together</h3>
+<p>Our strength is our membership. Through meetings, participation and teamwork, we bring people together to build a united and supportive cooperative community.</p>
+</div></div>
+
+<div class="service-slide" style="background-image:url('Yellow Brigade 2.jpg')">
+<div class="service-story">
+<span>06 / MEMBER COMMUNICATION</span>
+<h3>Every Member Deserves to Be Informed</h3>
+<p>We promote communication, transparency and member engagement through announcements, meetings and updates about cooperative activities.</p>
+</div></div>
+
+</div>
+</div>
+</section>
     <section class="highlight"><div class="container"><div class="kicker">Membership</div><h2>Your ideas. Your participation. Our shared future.</h2><p>Take the first step towards joining our cooperative. Send an expression of interest and our team can explain membership eligibility, required documents and approved contributions.</p><a class="btn" href="#register">Start Membership Enquiry</a></div></section>
     <section class="registration" id="register"><div class="container">
       <div class="section-head"><div class="kicker">Online enquiry</div><h2>Membership Interest Form</h2><p>Complete the details below. Your phone will open WhatsApp with a prepared message to the society.</p></div>
@@ -159,7 +259,25 @@
         '\nPhone: ' + document.getElementById('contactPhone').value +
         '\nMessage: ' + document.getElementById('contactMessage').value;
       window.open('https://wa.me/' + societyWhatsApp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    });
+    });// Automatic Services Story Slideshow
+const serviceSlides = document.querySelectorAll('.service-slide');
+let currentServiceSlide = 0;
+
+function showServiceSlide(index) {
+  serviceSlides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === index);
+  });
+}
+
+if (serviceSlides.length > 0) {
+  showServiceSlide(0);
+
+  setInterval(function() {
+    currentServiceSlide =
+      (currentServiceSlide + 1) % serviceSlides.length;
+    showServiceSlide(currentServiceSlide);
+  }, 6000);
+    }
   </script>
 </body>
 </html>
