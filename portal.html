@@ -479,6 +479,11 @@ async function adminData(){
  db.from('loan_repayments').select('*').order('created_at',{ascending:false}).limit(30)
  ]);
  const errors=[pending.error,loans.error,reps.error].filter(Boolean);if(errors.length){msg('dashStatus',errors.map(x=>x.message).join(' | '),true);return}
+ <div id="memberRecordsPopup" class="hidden card">
+<h2>Member Records</h2>
+<button type="button" class="secondary" onclick="document.getElementById('memberRecordsPopup').classList.add('hidden')">Close</button>
+<div id="memberRecordsContent"></div>
+</div>
  $('pendingApplicationRows').innerHTML=(pending.data||[]).map(x=>{const m=profiles.find(p=>p.id===x.member_id);return `<tr><td>${esc(m?.full_name||x.member_id)}</td><td>${cash(x.requested_amount)}</td><td>${esc(x.repayment_months)}</td><td>${esc(x.interest_rate)}% / month</td><td><button type="button" onclick="reviewApplication('${esc(x.id)}','approved')">Approve</button> <button type="button" class="danger" onclick="reviewApplication('${esc(x.id)}','rejected')">Reject</button></td></tr>`}).join('');$('noPendingApplications').classList.toggle('hidden',(pending.data||[]).length>0);
  $('repaymentLoan').innerHTML='<option value="">Choose loan</option>'+(loans.data||[]).map(x=>{const m=profiles.find(p=>p.id===x.member_id);return `<option value="${esc(x.id)}">${esc(m?.full_name||x.member_id)} — ${cash(x.outstanding_balance)} outstanding</option>`}).join('');
  $('adminRepaymentRows').innerHTML=(reps.data||[]).map(x=>{const m=profiles.find(p=>p.id===x.member_id);return `<tr><td>${esc(new Date(x.created_at).toLocaleDateString())}</td><td>${esc(m?.full_name||x.member_id)}</td><td>${cash(x.amount)}</td><td>${esc(x.loan_id)}</td></tr>`}).join('');
