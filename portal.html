@@ -150,7 +150,46 @@ function msg(id,t,error=false){$(id).textContent=t;$(id).classList.toggle('error
 function mode(m){$('loginFields').classList.toggle('hidden',m!=='login');$('signupFields').classList.toggle('hidden',m!=='signup');$('recoveryFields').classList.toggle('hidden',m!=='recovery');$('authTitle').textContent=m==='signup'?'Create member account':m==='recovery'?'Set a new password':'Sign in to your account';$('authStatus').style.display='none'}
 $('showLogin').onclick=()=>mode('login');$('showSignup').onclick=()=>mode('signup');$('year').textContent=new Date().getFullYear();
 $('loginBtn').onclick=async()=>{const email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!email||!password){msg('authStatus','Enter your email and password.',true);return}const {error}=await db.auth.signInWithPassword({email,password});if(error)msg('authStatus',error.message,true)};
-$('signupBtn').onclick=async()=>{const full_name=$('signupName').value.trim(),email=$('signupEmail').value.trim(),password=$('signupPassword').value;if(!full_name||!email||password.length<8){msg('authStatus','Enter your full name, valid email and password of at least 8 characters.',true);return}const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name},emailRedirectTo:location.origin+location.pathname}});if(error)msg('authStatus',error.message,true);else if(data.session)await load(data.session);else msg('authStatus','Registration received. Check your email to confirm, then sign in.')};
+$('signupBtn').onclick = async () => {
+  const btn = $('signupBtn');
+  const full_name = $('signupName').value.trim();
+  const email = $('signupEmail').value.trim();
+  const password = $('signupPassword').value;
+
+  if (!full_name || !email || password.length < 8) {
+    msg('authStatus', 'Enter your full name, valid email and password of at least 8 characters.', true);
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Creating account...';
+  msg('authStatus', 'Please wait. Creating your account...');
+
+  try {
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name },
+        emailRedirectTo: location.origin + location.pathname
+      }
+    });
+
+    if (error) {
+      msg('authStatus', error.message, true);
+    } else if (data.session) {
+      await load(data.session);
+    } else {
+      msg('authStatus', 'Registration received. Check your email to confirm, then sign in.');
+    }
+  } catch (error) {
+    msg('authStatus', 'Signup error: ' + error.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Create member account';
+  }
+};
+
 $('forgotPassword').onclick=async e=>{e.preventDefault();const email=$('loginEmail').value.trim();if(!email){msg('authStatus','Enter your email address first.',true);return}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)msg('authStatus',error.message,true);else msg('authStatus','Password reset instructions sent if this email has an account.')};
 $('savePasswordBtn').onclick=async()=>{const password=$('newPassword').value;if(password.length<8){msg('authStatus','Use at least 8 characters.',true);return}const {error}=await db.auth.updateUser({password});if(error)msg('authStatus',error.message,true);else{msg('authStatus','Password updated. Sign in with your new password.');mode('login')}};
 $('logoutBtn').onclick=()=>db.auth.signOut();
