@@ -939,7 +939,62 @@ if (aboutPopup && openAboutPopup && closeAboutPopup) {
     }
   });
 }
+// INTERACTIVE PHOTO GALLERY
+(function () {
+  const photos = document.querySelectorAll('#photo-gallery img');
 
+  if (!photos.length) return;
+
+  let current = 0;
+
+  const viewer = document.createElement('div');
+  viewer.style.cssText = `
+    position:fixed;inset:0;background:rgba(0,0,0,.95);
+    z-index:999999;display:none;align-items:center;
+    justify-content:center;flex-direction:column;padding:15px;
+  `;
+
+  viewer.innerHTML = `
+    <button id="galleryClose" style="position:absolute;top:20px;right:20px;padding:12px;background:#eab308;border:0;border-radius:8px;font-weight:bold;">CLOSE ✕</button>
+    <img id="galleryBig" style="max-width:95%;max-height:75vh;object-fit:contain;border-radius:12px;">
+    <div style="display:flex;gap:20px;margin-top:25px;">
+      <button id="galleryPrev" style="padding:14px;">❮ PREVIOUS</button>
+      <button id="galleryNext" style="padding:14px;">NEXT ❯</button>
+    </div>
+  `;
+
+  document.body.appendChild(viewer);
+
+  const big = viewer.querySelector('#galleryBig');
+
+  function showPhoto() {
+    big.src = photos[current].src;
+  }
+
+  photos.forEach((photo, index) => {
+    photo.style.cursor = 'pointer';
+
+    photo.addEventListener('click', () => {
+      current = index;
+      showPhoto();
+      viewer.style.display = 'flex';
+    });
+  });
+
+  viewer.querySelector('#galleryClose').onclick = () => {
+    viewer.style.display = 'none';
+  };
+
+  viewer.querySelector('#galleryNext').onclick = () => {
+    current = (current + 1) % photos.length;
+    showPhoto();
+  };
+
+  viewer.querySelector('#galleryPrev').onclick = () => {
+    current = (current - 1 + photos.length) % photos.length;
+    showPhoto();
+  };
+})();
 
   </script>
 </body>
