@@ -376,7 +376,16 @@ window.deleteParish=async(id,name)=>{
 
   $('parishAdminStatus').textContent='Parish deleted.';
   await loadParishes(); 
-}
+} 
+window.assignMemberParish=(id)=>{
+  const m=profiles.find(x=>x.id===id);
+  if(!m)return;
+
+  window.editMember(id);
+  $('memberEditStatus').textContent=
+    'Choose a parish for '+(m.full_name||'this member')+' and save the record.';
+  $('editMemberParish').focus();
+}; 
  window.viewMember=(id)=>{
   const m=profiles.find(x=>x.id===id);
   if(!m)return;
