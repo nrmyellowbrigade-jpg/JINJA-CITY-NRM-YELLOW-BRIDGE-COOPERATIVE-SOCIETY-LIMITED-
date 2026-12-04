@@ -149,7 +149,37 @@ let user=null,role='member',profiles=[];
 function msg(id,t,error=false){$(id).textContent=t;$(id).classList.toggle('error',error);$(id).style.display='block'}
 function mode(m){$('loginFields').classList.toggle('hidden',m!=='login');$('signupFields').classList.toggle('hidden',m!=='signup');$('recoveryFields').classList.toggle('hidden',m!=='recovery');$('authTitle').textContent=m==='signup'?'Create member account':m==='recovery'?'Set a new password':'Sign in to your account';$('authStatus').style.display='none'}
 $('showLogin').onclick=()=>mode('login');$('showSignup').onclick=()=>mode('signup');$('year').textContent=new Date().getFullYear();
-$('loginBtn').onclick=async()=>{const email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!email||!password){msg('authStatus','Enter your email and password.',true);return}const {error}=await db.auth.signInWithPassword({email,password});if(error)msg('authStatus',error.message,true)};
+
+$('loginBtn').onclick = async () => {
+  const btn = $('loginBtn');
+  const email = $('loginEmail').value.trim();
+  const password = $('loginPassword').value;
+
+  if (!email || !password) {
+    msg('authStatus', 'Enter your email and password.', true);
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Signing in...';
+  msg('authStatus', 'Please wait. Signing in...');
+
+  try {
+    const { error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      msg('authStatus', error.message, true);
+    }
+  } catch (error) {
+    msg('authStatus', 'Sign-in error: ' + error.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Sign in';
+  }
+};
 $('signupBtn').onclick = async () => {
   const btn = $('signupBtn');
   const full_name = $('signupName').value.trim();
