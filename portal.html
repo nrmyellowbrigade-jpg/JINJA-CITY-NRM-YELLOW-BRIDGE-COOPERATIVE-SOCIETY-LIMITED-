@@ -463,7 +463,7 @@ async function adminData(){
 <td>${esc(m.member_number||'—')}</td>
 <td>${esc(m.phone||'—')}</td>
 <td>${esc(m.created_at?new Date(m.created_at).toLocaleDateString():'—')}</td>
-<td>
+<td></tr>`).join('');
 <details class="member-tools">
 <summary>Tools</summary>
 <button type="button" onclick="viewMember('${esc(m.id)}')">View Member's Records</button>
