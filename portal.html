@@ -47,12 +47,22 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:.85rem}
 <p id="parishPopupMessage">Please sign in to view parish members.</p>
 <div class="scroll">
 <table>
-<thead><tr><th>S/No</th><th>NAME</th><th>NIN</th><th>CONTACT</th><th>POSITION/ROLE</th><th>CATEGORY</th><label>Sex</label>
-<select id="editMemberSex">
-  <option value="">Select Sex</option>
-  <option value="Male">Male</option>
-  <option value="Female">Female</option>
-</select>
+<thead>
+<tr>
+<th>S/No</th>
+<th>NAME</th>
+<th>NIN</th>
+<th>CONTACT</th>
+<th>POSITION/ROLE</th>
+<th>CATEGORY</th>
+<th>SEX</th>
+<th>PROFILE PICTURE</th>
+</tr>
+</thead>
+<tbody id="parishMemberRows"></tbody>
+</table>
+</div>
+</div>
 
 <label>Assign Parish</label>
 <select id="editMemberParish">
