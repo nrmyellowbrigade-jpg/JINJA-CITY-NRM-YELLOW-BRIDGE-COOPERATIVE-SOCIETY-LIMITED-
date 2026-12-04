@@ -339,22 +339,75 @@ footer{
 .footer-details a:hover{
   color:#ffd34e;
     }  
-/* Footer social media links */
+
+/* Professional responsive society footer */
+footer{
+  background:#075c3d;
+  color:#fff;
+  padding:35px 18px;
+  text-align:center;
+}
+
+.footer-details{
+  display:block;
+  width:100%;
+  max-width:760px;
+  margin:0 auto;
+  line-height:1.6;
+}
+
+.footer-details h3{
+  color:#ffd34e;
+  font-size:1.15rem;
+  line-height:1.4;
+  margin:0 0 20px;
+}
+
+.footer-contact{
+  text-align:left;
+  max-width:600px;
+  margin:0 auto 25px;
+  padding:18px 22px;
+  background:rgba(255,255,255,.08);
+  border-radius:12px;
+}
+
+.footer-contact p{
+  margin:10px 0;
+  overflow-wrap:anywhere;
+}
+
+.footer-details strong{
+  color:#ffd34e;
+}
+
+.footer-details a{
+  color:#fff;
+  text-decoration:underline;
+}
+
+.footer-details a:hover{
+  color:#ffd34e;
+}
+
+.footer-details .connect-heading{
+  margin:25px 0 15px;
+}
+
 .footer-social{
   display:flex;
-  justify-content:full;
-  align-items:left;
+  justify-content:center;
+  align-items:center;
   flex-wrap:wrap;
-  gap:5px;
-  color: #075c3d;
-  margin:10px auto;
+  gap:10px;
+  margin:15px auto 22px;
 }
 
 .footer-social a{
   display:inline-block;
   background:#ffd34e;
   color:#075c3d;
-  padding:10px 18px;
+  padding:10px 17px;
   border-radius:25px;
   font-weight:800;
   font-size:.9rem;
@@ -363,21 +416,40 @@ footer{
 }
 
 .footer-social a:hover{
-  background:#075c3d;
+  background:#fff;
   color:#075c3d;
-  transform:translateY(-3px);
+  transform:translateY(-2px);
+}
+
+.footer-motto{
+  color:#ffd34e;
+  font-weight:800;
+  margin-top:22px;
 }
 
 @media(max-width:560px){
+  footer{
+    padding:28px 15px;
+  }
+
+  .footer-details{
+    max-width:100%;
+  }
+
+  .footer-contact{
+    padding:15px;
+  }
+
   .footer-social{
-    gap:9px;
+    gap:8px;
   }
 
   .footer-social a{
     padding:9px 13px;
     font-size:.82rem;
   }
-} 
+}
+
   </style>
 </head>
 <body>
@@ -541,20 +613,44 @@ footer{
 </div></section>
   </main>
   
-  <footer>
-   <h3>CONNECT WITH US</h3>
+
+<footer>
   <div class="container footer-details">
-    <h3>JINJA CITY NRM YELLOW BRIDGE COOPERATIVE SOCIETY LIMITED</h3> 
-    <p><strong>Location:</strong> Jinja City, Uganda</p><p><strong>Office:</strong> Bugembe, Jinja City Northern Division</p><p><strong>Telephone:</strong> <a href="tel:+256754686876">+256 754 686876</a> |<a href="tel:+256703964112">+256 703 964112</a></p> <p><strong>WhatsApp:</strong><a href="https://wa.me/256754686876">Contact the Society</a></p>
+
+    <h3>JINJA CITY NRM YELLOW BRIDGE COOPERATIVE SOCIETY LIMITED</h3>
+
+    <div class="footer-contact">
+      <p><strong>Location:</strong> Jinja City, Uganda</p>
+      <p><strong>Office:</strong> Bugembe, Jinja City Northern Division</p>
+      <p><strong>Telephone:</strong>
+        <a href="tel:+256754686876">+256 754 686876</a> |
+        <a href="tel:+256703964112">+256 703 964112</a>
+      </p>
+      <p><strong>WhatsApp:</strong>
+        <a href="https://wa.me/256754686876">Contact the Society</a>
+      </p>
+      <p><strong>Email:</strong>
+        <a href="mailto:nrmyellowbrigade@gmail.com">nrmyellowbrigade@gmail.com</a>
+      </p>
+    </div>
+
+    <h3 class="connect-heading">CONNECT WITH US</h3>
+
     <div class="footer-social">
       <a href="https://www.facebook.com/profile.php?id=61571395346338" target="_blank" rel="noopener">Facebook</a>
-  <a href="https://www.tiktok.com/@yellowbrigadesacco" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.tiktok.com/@yellowbrigadesacco" target="_blank" rel="noopener">TikTok</a>
       <a href="https://youtube.com/@jinjacitynrmyellowbrigade?si=MF4T5euKo_uUxM81" target="_blank" rel="noopener">YouTube</a>
-  <a href="https://x.com/Nrmyellowbrig" target="_blank" rel="noopener">X (Twitter)</a>    <a href="https://www.instagram.com/nrmyellowbrigadejinjacity?hvrq=ZmVvM3o1Njh6YWhl" target="_blank" rel="noopener">Instagram</a>
-<a href="https://maps.app.goo.gl/UNJYRJmwcgE4jD128</a>
-    </div>  <p>Unity • Integrity • Progress</p>
+      <a href="https://x.com/Nrmyellowbrig" target="_blank" rel="noopener">X (Twitter)</a>
+      <a href="https://www.instagram.com/nrmyellowbrigadejinjacity?hvrq=ZmVvM3o1Njh6YWhl" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://share.google/EMvWDvZyr1s2sTSXf" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+
+    <p class="footer-motto">Unity • Integrity • Progress</p>
     <p>© <span id="year"></span> All Rights Reserved.</p>
-  </div></footer>
+
+  </div>
+</footer>
+
 
 
 
