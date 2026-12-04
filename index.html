@@ -489,6 +489,75 @@ footer .footer-details{
   }
 }
 
+/* About Us story popup */
+.about-modal[hidden]{
+  display:none;
+}
+
+.about-modal{
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  background:rgba(0,0,0,.78);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  overflow-y:auto;
+}
+
+.about-modal-content{
+  position:relative;
+  background:#fff;
+  color:#26352d;
+  width:100%;
+  max-width:750px;
+  max-height:90vh;
+  overflow-y:auto;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 15px 45px rgba(0,0,0,.3);
+  line-height:1.7;
+  text-align:left;
+}
+
+.about-modal-content h2{
+  color:#075c3d;
+  text-align:center;
+  margin-top:10px;
+}
+
+.about-modal-content h3{
+  color:#075c3d;
+  text-align:center;
+  font-size:1.05rem;
+}
+
+.about-modal-content strong{
+  color:#075c3d;
+}
+
+.about-close{
+  position:sticky;
+  float:right;
+  top:0;
+  border:0;
+  background:#075c3d;
+  color:#fff;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  font-size:27px;
+  cursor:pointer;
+}
+
+@media(max-width:560px){
+  .about-modal-content{
+    padding:20px;
+    font-size:.92rem;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -510,13 +579,84 @@ footer .footer-details{
       <p>Welcome to Jinja City NRM Yellow Bridge Cooperative Society Limited. We bring people together to create opportunities, encourage responsible saving and support member-led community development.</p>
       <div class="actions"><a class="btn" href="#register">Express Membership Interest</a><a class="btn btn-outline" href="#about">Learn About Us</a><a class="btn" href="portal.html">Members Portal Login</a></div>
     </div></section>
-    <section id="about"><div class="container">
-      <div class="about-grid"><div><div class="kicker">Who we are</div><h2>A cooperative built on unity and shared progress.</h2>
-        <p>Jinja City NRM Yellow Bridge Cooperative Society Limited is a member-focused cooperative committed to bringing people together around shared economic and community goals.</p>
-        <p>We believe that when members participate, save responsibly and support one another, they can build a more secure and prosperous future.</p>
-      </div><div class="panel"><h3>Our commitment</h3><p>To promote responsible cooperation, member participation and a trusted platform for collective progress.</p>
-        <ul class="checks"><li>Member-centred service and accountability</li><li>Financial awareness and a savings culture</li><li>Unity, inclusion and mutual support</li><li>Community-led development</li></ul>
-      </div></div>
+    
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="kicker">Who we are</div>
+        <h2>A cooperative built on unity and shared progress.</h2>
+        <p>Born from a united pressure group of over 500 members, Jinja City NRM Yellow Bridge Cooperative Society Limited has grown into a registered cooperative institution dedicated to unity, economic empowerment and community development.</p>
+        <button type="button" class="btn btn-green" id="openAboutPopup">
+          Read Our Full Story
+        </button>
+      </div>
+
+      <div class="panel">
+        <h3>Our commitment</h3>
+        <p>To promote responsible cooperation, member participation and a trusted platform for collective progress.</p>
+        <ul class="checks">
+          <li>Member-centred service and accountability</li>
+          <li>Financial awareness and a savings culture</li>
+          <li>Unity, inclusion and mutual support</li>
+          <li>Community-led development</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="values">
+      <div class="value">
+        <div class="symbol">🤝</div>
+        <h3>Unity</h3>
+        <p>Working together and supporting one another.</p>
+      </div>
+      <div class="value">
+        <div class="symbol">🛡️</div>
+        <h3>Integrity</h3>
+        <p>Promoting honesty, transparency and accountability.</p>
+      </div>
+      <div class="value">
+        <div class="symbol">🌱</div>
+        <h3>Growth</h3>
+        <p>Creating opportunities for lasting member progress.</p>
+      </div>
+    </div>
+
+    <div class="about-modal" id="aboutPopup" hidden>
+      <div class="about-modal-content">
+        <button type="button" class="about-close" id="closeAboutPopup">&times;</button>
+
+        <div class="kicker">Our history and identity</div>
+        <h2>PREAMBLE</h2>
+        <h3>JINJA CITY NRM YELLOW BRIDGE COOPERATIVE SOCIETY LIMITED</h3>
+
+        <p><strong>From a United Pressure Group to a Registered Cooperative Institution – Together We Rise, Together We Prosper.</strong></p>
+
+        <p>Jinja City NRM Yellow Bridge Cooperative Society Limited was born out of a shared vision, collective determination and the spirit of unity among people who believed in the power of working together to transform their economic and social well-being.</p>
+
+        <p>The Society initially started as a pressure group comprising over <strong>500 members</strong>, united by common interests, aspirations and a strong desire to advocate for their collective welfare, economic empowerment, equal opportunities and community development.</p>
+
+        <p>Through unity, mobilisation, teamwork and a shared commitment to progress, the group gradually grew into a strong movement with a greater vision for sustainable development and financial independence.</p>
+
+        <p>Recognising the importance of establishing a formal and sustainable institution, the founding members took a historic step towards institutional transformation.</p>
+
+        <p><strong>In 2025, the organisation was fully registered as a Cooperative Society under the Ministry of Trade</strong>, officially obtaining Registration Number <strong>P.27586/RCS</strong>.</p>
+
+        <p>Today, the Society stands as a symbol of unity, resilience, collective responsibility and shared ambition. It seeks to provide a platform through which members can pool resources, develop a savings culture, access approved cooperative services, support one another and participate in community development.</p>
+
+        <p>We remain committed to empowering our members, promoting entrepreneurship, encouraging responsible financial management, strengthening community partnerships and creating opportunities for present and future generations.</p>
+
+        <p>Our journey is a testament to what people can achieve when they unite behind a common purpose.</p>
+
+        <h3>WE ARE ONE SOCIETY. WE ARE ONE FAMILY. WE ARE STRONGER TOGETHER.</h3>
+
+        <p><strong>UNITY • INTEGRITY • COOPERATION • EMPOWERMENT • PROGRESS</strong></p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
       <div class="values"><div class="value"><div class="symbol">🤝</div><h3>Unity</h3><p>Working together and supporting one another.</p></div><div class="value"><div class="symbol">🛡️</div><h3>Integrity</h3><p>Promoting honesty, transparency and accountability.</p></div><div class="value"><div class="symbol">🌱</div><h3>Growth</h3><p>Creating opportunities for lasting member progress.</p></div></div>
     </div></section>
     <section class="programs" id="services">
