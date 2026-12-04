@@ -375,8 +375,27 @@ window.deleteParish=async(id,name)=>{
   }
 
   $('parishAdminStatus').textContent='Parish deleted.';
-  await loadParishes();
-};window.editMember=(id)=>{
+  await loadParishes(); 
+}
+ window.viewMember=(id)=>{
+  const m=profiles.find(x=>x.id===id);
+  if(!m)return;
+
+  $('memberRecordsContent').innerHTML=`
+    <p><strong>Full Name:</strong> ${esc(m.full_name||'—')}</p>
+    <p><strong>Member Number:</strong> ${esc(m.member_number||'—')}</p>
+    <p><strong>NIN:</strong> ${esc(m.nin||'—')}</p>
+    <p><strong>Contact:</strong> ${esc(m.phone||'—')}</p>
+    <p><strong>Parish:</strong> ${esc(m.parish||'—')}</p>
+    <p><strong>Position / Role:</strong> ${esc(m.position||'—')}</p>
+    <p><strong>Category:</strong> ${esc(m.category||'—')}</p>
+    <p><strong>Sex:</strong> ${esc(m.sex||'—')}</p>
+    <p><strong>Registration Date:</strong> ${esc(m.created_at?new Date(m.created_at).toLocaleDateString():'—')}</p>
+  `;
+  $('memberRecordsPopup').classList.remove('hidden');
+  $('memberRecordsPopup').scrollIntoView({behavior:'smooth'});
+};
+ ;window.editMember=(id)=>{
   const m=profiles.find(x=>x.id===id);
   if(!m)return;
 
