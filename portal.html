@@ -458,7 +458,14 @@ $('cancelMemberEdit').onclick=()=>{
 async function adminData(){
  await loadParishes();
  const {data,error}=await db.from('profiles').select('id,full_name,member_number,phone,nin,parish,position,category,sex,created_at').order('created_at',{ascending:false});if(error){msg('dashStatus',error.message,true);return}profiles=data||[];
- $('memberRows').innerHTML=profiles.map(m=>`<tr><td>${esc(m.full_name||'—')}</td><td>${esc(m.member_number||'—')}</td><td>${esc(m.phone||'—')}</td><td>${esc(m.created_at?new Date(m.created_at).toLocaleDateString():'—')}</td><td><button type="button" onclick="editMember('${esc(m.id)}')">Edit</button></td></tr>`).join('');
+ $('memberRows').innerHTML=profiles.map(m=>`<tr><td>${esc(m.full_name||'—')}</td><td>${esc(m.member_number||'—')}</td><td>${esc(m.phone||'—')}</td><td>${esc(m.created_at?new Date(m.created_at).toLocaleDateString():'—')}<td>
+<details class="member-tools">
+<summary>Tools</summary>
+<button type="button" onclick="viewMember('${esc(m.id)}')">View Member's Records</button>
+<button type="button" onclick="editMember('${esc(m.id)}')">Edit Member</button>
+<button type="button" onclick="assignMemberParish('${esc(m.id)}')">Add Member to Parish</button>
+</details>
+</td>
  const opts='<option value="">Choose member</option>'+profiles.map(m=>`<option value="${esc(m.id)}">${esc(m.full_name||m.id)}</option>`).join('');$('savingsMember').innerHTML=opts;
  const [pending,loans,reps]=await Promise.all([
  db.from('loan_applications').select('*').eq('status','pending').order('created_at',{ascending:true}),
