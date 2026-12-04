@@ -898,6 +898,37 @@ document.addEventListener('keydown', function(e){
     contactModal.hidden = true;
   }
 });
+// About Us full story popup controls
+const aboutPopup = document.getElementById('aboutPopup');
+const openAboutPopup = document.getElementById('openAboutPopup');
+const closeAboutPopup = document.getElementById('closeAboutPopup');
+
+if (aboutPopup && openAboutPopup && closeAboutPopup) {
+  openAboutPopup.addEventListener('click', function() {
+    aboutPopup.hidden = false;
+    document.body.style.overflow = 'hidden';
+  });
+
+  closeAboutPopup.addEventListener('click', function() {
+    aboutPopup.hidden = true;
+    document.body.style.overflow = '';
+  });
+
+  aboutPopup.addEventListener('click', function(event) {
+    if (event.target === aboutPopup) {
+      aboutPopup.hidden = true;
+      document.body.style.overflow = '';
+    }
+  });
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && !aboutPopup.hidden) {
+      aboutPopup.hidden = true;
+      document.body.style.overflow = '';
+    }
+  });
+}
+
   </script>
 </body>
 </html>
