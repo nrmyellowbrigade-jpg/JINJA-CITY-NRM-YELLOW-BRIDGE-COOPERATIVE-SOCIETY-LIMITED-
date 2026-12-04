@@ -409,14 +409,44 @@ $('memberEditForm').onsubmit=async e=>{
   }
 
   const updates={
-    full_name:$('editMemberName').value.trim(),
-    nin:$('editMemberNin').value.trim(),
-    phone:$('editMemberPhone').value.trim(),
-    position:$('editMemberPosition').value.trim(),
-    category:$('editMemberCategory').value.trim(),
-    sex:$('editMemberSex').value,
-    parish:$('editMemberParish').value
-  };
+  full_name:$('editMemberName').value.trim(),
+  nin:$('editMemberNin').value.trim(),
+  phone:$('editMemberPhone').value.trim(),
+  position:$('editMemberPosition').value.trim(),
+  category:$('editMemberCategory').value.trim(),
+  sex:$('editMemberSex').value,
+  parish:$('editMemberParish').value
+};
+
+const pictureFile=$('editMemberPicture').files[0];
+
+if(pictureFile){
+  if(!pictureFile.type.startsWith('image/')){
+    $('memberEditStatus').textContent='Please select an image file.';
+    return;
+  }
+
+  if(pictureFile.size>5*1024*1024){
+    $('memberEditStatus').textContent='Image must be 5 MB or smaller.';
+    return;
+  }
+
+  const extension=pictureFile.name.split('.').pop().toLowerCase();
+  const filePath=id+'/'+Date.now()+'.'+extension;
+
+  $('memberEditStatus').textContent='Uploading profile picture...';
+
+  const {error:uploadError}=await db.storage
+    .from('member-profile-pictures')
+    .upload(filePath,pictureFile,{upsert:true});
+
+  if(uploadError){
+    $('memberEditStatus').textContent='Picture upload failed: '+uploadError.message;
+    return;
+  }
+
+  updates.profile_picture_path=filePath;
+}
 
   const {error}=await db.from('profiles').update(updates).eq('id',id);
 
