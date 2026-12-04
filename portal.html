@@ -241,7 +241,7 @@ $('signupBtn').onclick = async () => {
     btn.textContent = 'Create member account';
   }
 };
-
+  
 $('forgotPassword').onclick=async e=>{e.preventDefault();const email=$('loginEmail').value.trim();if(!email){msg('authStatus','Enter your email address first.',true);return}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)msg('authStatus',error.message,true);else msg('authStatus','Password reset instructions sent if this email has an account.')};
 $('savePasswordBtn').onclick=async()=>{const password=$('newPassword').value;if(password.length<8){msg('authStatus','Use at least 8 characters.',true);return}const {error}=await db.auth.updateUser({password});if(error)msg('authStatus',error.message,true);else{msg('authStatus','Password updated. Sign in with your new password.');mode('login')}};
 $('logoutBtn').onclick=()=>db.auth.signOut();
