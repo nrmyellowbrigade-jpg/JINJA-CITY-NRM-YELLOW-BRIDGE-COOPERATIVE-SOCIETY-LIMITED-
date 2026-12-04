@@ -47,9 +47,29 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:.85rem}
 <p id="parishPopupMessage">Please sign in to view parish members.</p>
 <div class="scroll">
 <table>
-<thead><tr><th>S/No</th><th>NAME</th><th>NIN</th><th>CONTACT</th><th>POSITION/ROLE</th><th>CATEGORY</th><th>SEX</th><label>Member Profile Picture</label>
+<thead><tr><th>S/No</th><th>NAME</th><th>NIN</th><th>CONTACT</th><th>POSITION/ROLE</th><th>CATEGORY</th><label>Sex</label>
+<select id="editMemberSex">
+  <option value="">Select Sex</option>
+  <option value="Male">Male</option>
+  <option value="Female">Female</option>
+</select>
+
+<label>Assign Parish</label>
+<select id="editMemberParish">
+  <option value="">Select Parish</option>
+</select>
+
+<label>Member Profile Picture</label>
 <input type="file" id="editMemberPicture" accept="image/*">
 <p class="small">Choose a member photograph from your phone or computer.</p>
+
+<button type="submit">Save Member Record</button>
+<button type="button" id="cancelMemberEdit">Cancel</button>
+<p id="memberEditStatus" class="small"></p>
+</form>
+</div>
+
+<div class="card">
 <tbody id="parishMemberRows"></tbody>
 </table>
 </div>
