@@ -157,6 +157,11 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:.85rem}
 </tr>
 </thead>
 <tbody id="memberRows"></tbody>
+ <div id="memberRecordsPopup" class="hidden card">
+<h2>Member Records</h2>
+<button type="button" class="secondary" onclick="document.getElementById('memberRecordsPopup').classList.add('hidden')">Close</button>
+<div id="memberRecordsContent"></div>
+</div>
 </table>
 </div>
 </div>
