@@ -725,23 +725,99 @@ footer .footer-details{
     </p>
 
     <img src="gallery-01-cleanup-team.webp" alt="Community cleanup team" style="width:100%;height:auto;object-fit:contain;display:block;">
-<img src="gallery-02-community-outreach.webp"
-alt="Community outreach activities">
+<img
+<!-- MAIN DISPLAY PHOTO -->
+<div style="text-align:center;">
+  <img
+    src="gallery-01-cleanup-team.webp"
+    alt="Community cleanup team"
+    style="width:100%;height:auto;object-fit:contain;display:block;margin:auto;"
+  >
 
-<img src="gallery-03-community-cleanup.webp"
-alt="Community cleanup exercise">
+  <button onclick="openGallery()"
+    style="margin-top:20px;padding:13px 30px;background:#176b35;color:white;border:0;border-radius:6px;font-size:16px;font-weight:bold;cursor:pointer;">
+    NEXT PHOTO →
+  </button>
+</div>
 
-<img src="gallery-04-team-members.webp"
-alt="Yellow Bridge team members">
+<!-- PHOTO POPUP -->
+<div id="galleryPopup"
+  style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:99999;justify-content:center;align-items:center;padding:15px;">
 
-<img src="gallery-05-cooperative-member.webp"
-alt="Cooperative team members">
+  <div style="width:100%;max-width:850px;text-align:center;color:white;">
 
-<img src="gallery-06-mobilisation-team.webp"
-alt="Community mobilisation team">
+    <button onclick="closeGallery()"
+      style="float:right;background:#d32f2f;color:white;border:0;padding:10px 18px;border-radius:5px;font-size:18px;">
+      CLOSE ✕
+    </button>
 
-<img src="gallery-07-community-engagement.webp"
-alt="Community engagement activities">
+    <div style="clear:both;height:20px;"></div>
+
+    <img id="galleryPopupImage"
+      src="gallery-02-community-outreach.webp"
+      alt="Community gallery photograph"
+      style="width:100%;height:auto;max-height:70vh;object-fit:contain;">
+
+    <p id="galleryCounter" style="font-size:16px;"></p>
+
+    <button onclick="previousGalleryPhoto()"
+      style="padding:12px 22px;margin:8px;background:#555;color:white;border:0;border-radius:5px;">
+      ← PREVIOUS
+    </button>
+
+    <button onclick="nextGalleryPhoto()"
+      style="padding:12px 22px;margin:8px;background:#176b35;color:white;border:0;border-radius:5px;">
+      NEXT →
+    </button>
+
+  </div>
+</div>
+
+<script>
+const galleryPhotos = [
+  "gallery-02-community-outreach.webp",
+  "gallery-03-community-cleanup.webp",
+  "gallery-04-team-members.webp",
+  "gallery-05-cooperative-member.webp",
+  "gallery-06-mobilisation-team.webp",
+  "gallery-07-community-engagement.webp"
+];
+
+let galleryIndex = 0;
+
+function showGalleryPhoto() {
+  document.getElementById("galleryPopupImage").src =
+    galleryPhotos[galleryIndex];
+
+  document.getElementById("galleryCounter").textContent =
+    "Photo " + (galleryIndex + 2) + " of 7";
+}
+
+function openGallery() {
+  galleryIndex = 0;
+  showGalleryPhoto();
+  document.getElementById("galleryPopup").style.display = "flex";
+}
+
+function closeGallery() {
+  document.getElementById("galleryPopup").style.display = "none";
+}
+
+function nextGalleryPhoto() {
+  galleryIndex = (galleryIndex + 1) % galleryPhotos.length;
+  showGalleryPhoto();
+}
+
+function previousGalleryPhoto() {
+  galleryIndex = (galleryIndex - 1 + galleryPhotos.length) % galleryPhotos.length;
+  showGalleryPhoto();
+}
+
+document.getElementById("galleryPopup").addEventListener("click", function(e) {
+  if (e.target === this) closeGallery();
+});
+</script>
+
 
     </div>
   </div>
