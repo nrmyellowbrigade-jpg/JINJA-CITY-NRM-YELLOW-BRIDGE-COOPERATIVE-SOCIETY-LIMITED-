@@ -6,6 +6,7 @@
   <meta name="description" content="Jinja City NRM Yellow Bridge Cooperative Society Limited — unity, savings, opportunity and community development.">
   <meta name="theme-color" content="#087443">
   <title>Jinja City NRM Yellow Bridge Cooperative Society Limited</title>
+  
   <style>
     :root{--green:#087443;--deep:#103b2b;--yellow:#f6c400;--gold:#e8ad00;--ink:#24342c;--muted:#65746b;--cream:#fff9e8;--pale:#f4f8f5;--white:#fff}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.65;background:#fff}
@@ -260,6 +261,60 @@
  display:inline-block;
  margin:5px 10px 0 0;
    }
+/* Official bank contribution section */
+.bank-contribution{
+  max-width:850px;
+  margin:25px auto;
+  padding:32px;
+  background:#075c3d;
+  color:#fff;
+  border-radius:16px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.bank-contribution h3{
+  color:#ffd34e;
+  font-size:1.6rem;
+  margin-top:0;
+}
+
+.bank-details{
+  background:#fff;
+  color:#173c2b;
+  text-align:left;
+  padding:20px;
+  border-radius:12px;
+  margin:22px 0;
+  overflow-wrap:anywhere;
+}
+
+.bank-details p{
+  padding:10px 0;
+  margin:0;
+  border-bottom:1px solid #e5ece6;
+}
+
+.bank-details p:last-child{
+  border-bottom:none;
+}
+
+.bank-details strong{
+  color:#075c3d;
+}
+
+.bank-note{
+  font-size:.88rem;
+  margin-top:18px;
+  color:#e5eee8;
+}
+
+@media(max-width:560px){
+  .bank-contribution{
+    padding:20px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -359,9 +414,36 @@
       </div></form>
       <p class="notice"><strong>Privacy:</strong> This enquiry sends only the details entered above to the society through WhatsApp when you choose to send the message. Do not enter your NIN, bank details, passwords or upload identity documents here. Official membership verification should be handled securely by authorised society officers.</p>
     </div></div></section>
-    <section id="fundraising"><div class="container">
-      <div class="section-head"><div class="kicker">Community support</div><h2>Support our cooperative development</h2><p>Members, partners and well-wishers can contact the society to learn about approved projects and ways to contribute.</p></div>
-      <div class="fundraising"><div><h3>Help us strengthen our cooperative</h3><p>For information about fundraising activities, office establishment and approved contributions, please speak directly with the society.</p></div><a class="btn" href="https://wa.me/256754686876?text=Hello%2C%20I%20would%20like%20information%20about%20supporting%20the%20cooperative." target="_blank" rel="noopener">Ask about contributing</a></div>
+    
+<section id="fundraising">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Support our mission</div>
+      <h2>Make a Contribution</h2>
+      <p>Your contribution helps strengthen our cooperative, support development projects and build a better future for our members and community.</p>
+    </div>
+
+    <div class="bank-contribution">
+      <h3>Official Society Bank Account</h3>
+      <p>Send your contribution directly to our official bank account:</p>
+
+      <div class="bank-details">
+        <p><strong>Bank:</strong> Pearl Bank Uganda</p>
+        <p><strong>Account Name:</strong> Jinja City NRM Yellow Bridge Cooperative Society Limited</p>
+        <p><strong>Account Number:</strong> <span id="societyAccount">4080013000699</span></p>
+        <p><strong>Branch:</strong> Jinja Branch</p>
+      </div>
+
+      <button class="btn btn-green" type="button"
+        onclick="navigator.clipboard.writeText('4080013000699').then(()=>alert('Account number copied successfully.')).catch(()=>alert('Please copy the account number manually: 4080013000699'))">
+        Copy Account Number
+      </button>
+
+      <p class="bank-note">Please confirm your transfer with the Society and keep your bank transaction receipt for reference.</p>
+    </div>
+  </div>
+</section>
+
     </div></section>
     <section id="contact"><div class="container">
       <div class="section-head"><div class="kicker">Get in touch</div><h2>Contact the Society</h2><p>We welcome enquiries from prospective members, existing members and community partners.</p></div>
