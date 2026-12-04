@@ -463,7 +463,7 @@ async function adminData(){
 <td>${esc(m.member_number||'—')}</td>
 <td>${esc(m.phone||'—')}</td>
 <td>${esc(m.created_at?new Date(m.created_at).toLocaleDateString():'—')}</td>
-<td></tr>`).join('');
+<td>
 <details class="member-tools">
 <summary>Tools</summary>
 <button type="button" onclick="viewMember('${esc(m.id)}')">View Member's Records</button>
@@ -471,13 +471,7 @@ async function adminData(){
 <button type="button" onclick="assignMemberParish('${esc(m.id)}')">Add Member to Parish</button>
 </details>
 </td>
-</tr>`).join('');<details class="member-tools">
-<summary>Tools</summary>
-<button type="button" onclick="viewMember('${esc(m.id)}')">View Member's Records</button>
-<button type="button" onclick="editMember('${esc(m.id)}')">Edit Member</button>
-<button type="button" onclick="assignMemberParish('${esc(m.id)}')">Add Member to Parish</button>
-</details>
-</td>
+</tr>`).join('');
  const opts='<option value="">Choose member</option>'+profiles.map(m=>`<option value="${esc(m.id)}">${esc(m.full_name||m.id)}</option>`).join('');$('savingsMember').innerHTML=opts;
  const [pending,loans,reps]=await Promise.all([
  db.from('loan_applications').select('*').eq('status','pending').order('created_at',{ascending:true}),
