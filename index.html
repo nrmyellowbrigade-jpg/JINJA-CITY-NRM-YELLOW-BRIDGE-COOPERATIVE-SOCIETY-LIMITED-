@@ -17,13 +17,32 @@
     nav{display:flex;align-items:center;gap:19px;font-size:.9rem;font-weight:700}nav a:hover{color:var(--green)}.menu-btn{display:none;background:var(--green);color:#fff;border:0;border-radius:7px;padding:10px 13px;font-size:1rem}
     .btn{display:inline-block;padding:12px 19px;border-radius:7px;font-weight:800;background:var(--yellow);color:#17251d;border:2px solid var(--yellow);transition:.2s}.btn:hover{transform:translateY(-2px);background:var(--gold)}
     .btn-outline{background:transparent;color:#fff;border-color:#ffffffa8}.btn-green{background:var(--green);border-color:var(--green);color:#fff}
-    .hero{
- background:linear-gradient(110deg,rgba(7,62,47,.88),rgba(11,75,50,.58)),url('Yellow Brigade 1.jpg') center/cover no-repeat;
+.hero{
+ position:relative;
+ isolation:isolate;
  color:#fff;
  padding:104px 0 96px;
  min-height:430px;
  display:flex;
- align-items:center
+ align-items:center;
+}
+.hero-slide{
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ background-size:cover;
+ background-position:center;
+ opacity:0;
+ animation:heroFade 20s infinite;
+}
+.hero-slide:nth-child(1){animation-delay:0s}
+.hero-slide:nth-child(2){animation-delay:5s}
+.hero-slide:nth-child(3){animation-delay:10s}
+.hero-slide:nth-child(4){animation-delay:15s}
+@keyframes heroFade{
+ 0%,5%{opacity:0}
+ 10%,25%{opacity:1}
+ 30%,100%{opacity:0}
 }
     .eyebrow,.kicker{font-weight:900;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem;color:var(--green)}.hero .eyebrow{color:var(--yellow)}
     h1{font-size:clamp(2.35rem,5vw,4.3rem);line-height:1.08;max-width:820px;margin:14px 0 20px}.hero p{max-width:680px;font-size:1.12rem;color:#f1f5f2}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
