@@ -295,6 +295,32 @@ async function loadDashboardData(){
   const {data,error}=await db.from('parishes')
     .select('id,name').order('name');
 
+  if(error){
+    $('parishAdminStatus').textContent=error.message;
+    if($('editMemberParish')){
+      $('editMemberParish').innerHTML='<option value="">Failed to load parishes</option>';
+    }
+    return;
+  }
+
+  const parishOptions='<option value="">Choose parish</option>'+
+    (data||[]).map(p=>`<option value="${esc(p.name)}">${esc(p.name)}</option>`).join('');
+
+  if($('editMemberParish')){
+    $('editMemberParish').innerHTML=parishOptions;
+  }
+
+  $('adminParishRows').innerHTML=(data||[]).map(p=>`
+    <tr>
+      <td>${esc(p.name)}</td>
+      <td>
+        <button type="button" onclick="editParish(${p.id},'${esc(p.name)}')">Edit</button>
+        <button type="button" class="danger" onclick="deleteParish(${p.id},'${esc(p.name)}')">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
   if(error){const parishOptions='<option value="">Choose parish</option>'+(data||[]).map(p=>`<option value="${esc(p.name)}">${esc(p.name)}</option>`).join('');
 
 if($('editMemberParish')){
