@@ -201,7 +201,8 @@ $('loginBtn').onclick = async () => {
 
   btn.disabled = true;
   btn.textContent = 'Signing in...';
-  msg('authStatus', 'Please wait. Signing in...');
+  alert('LOGIN BUTTON IS WORKING');
+msg('authStatus', 'Please wait. Signing in...');
 
   try {
     const { error } = await db.auth.signInWithPassword({
