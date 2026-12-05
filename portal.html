@@ -205,14 +205,16 @@ $('loginBtn').onclick = async () => {
 msg('authStatus', 'Please wait. Signing in...');
 
   try {
-    const { error } = await db.auth.signInWithPassword({
+    const { data, error } = await db.auth.signInWithPassword({
       email,
       password
     });
 
     if (error) {
-      msg('authStatus', error.message, true);
-    }
+  msg('authStatus', error.message, true);
+} else if (data.session) {
+  await load(data.session);
+}
   } catch (error) {
     msg('authStatus', 'Sign-in error: ' + error.message, true);
   } finally {
